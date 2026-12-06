@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="Ido Ronen designed and runs an 18-agent Grok Bot system that operates a real clinic and a real life, and is now building AI-assisted software for therapists.">
+  <meta property="og:title" content="Ido Ronen — I designed and run an 18-agent Grok Bot system">
+  <meta property="og:description" content="A coordinated fleet of 18 Grok Bot agents: a captain, a communications layer, clinic and finance specialists, and a doctor bot that audits the others. Built and run in production every day.">
+  <meta property="og:type" content="website">
+  <title>Ido Ronen — Designing a fleet of Grok Bot agents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0C;
+      --bg-2: #141312;
+      --ink: #F4F0E6;
+      --muted: #A39E91;
+      --gold: #E4C35A;
+      --gold-dim: #B8962E;
+      --line: rgba(244, 240, 230, 0.12);
+      --card: #181715;
+      --max: 42rem;
+      --wide: 58rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    body {
+      font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg, table, pre { max-width: 100%; }
+    a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+    a:hover { color: #F3D98A; }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 10;
+      background: var(--gold);
+      color: #111;
+      padding: 0.5rem 0.75rem;
+    }
+    header, main, footer { width: 100%; }
+    .wrap {
+      width: 100%;
+      max-width: var(--wide);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .narrow { max-width: var(--max); }
+    header {
+      padding: 1.25rem 0 0;
+      border-bottom: 0;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      padding: 0.25rem 0 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .links a { color: var(--muted); }
+    .links a:hover { color: var(--gold); }
+    .hero {
+      padding: 3.25rem 0 3rem;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.15rem, 8vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.15rem;
+    }
+    .lede {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 36rem;
+      margin: 0 0 1.25rem;
+    }
+    .creds {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .proof {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin: 1.6rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    @media (min-width: 640px) { .proof { grid-template-columns: repeat(4, 1fr); } }
+    .proof li {
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      padding: 0.75rem 0.8rem;
+      border-radius: 2px;
+      min-width: 0;
+    }
+    .proof strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .proof span { display: block; font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.35; }
+    .list { margin: 0.9rem 0 0; padding-left: 1.2rem; }
+    .list li { margin: 0 0 0.55rem; color: var(--muted); }
+    .list strong { color: var(--ink); font-weight: 600; }
+    .now {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.15rem 1.3rem;
+      margin: 0 0 2rem;
+      border-radius: 2px;
+      max-width: 100%;
+    }
+    .now h2 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.3rem, 5.2vw, 1.85rem);
+      line-height: 1.2;
+    }
+    .now p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .rule {
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent 80%);
+      border: 0;
+      margin: 0;
+    }
+    section { padding: 2.75rem 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1rem 1.05rem 1.1rem;
+      min-width: 0;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .principles {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+    }
+    .principles li {
+      display: grid;
+      grid-template-columns: 2.1rem 1fr;
+      gap: 0.7rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .num {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 1.1rem 0 0;
+    }
+    .chip {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      color: var(--ink);
+      font-size: 0.88rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+    .close {
+      padding: 3rem 0 2.5rem;
+    }
+    .close p {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.25rem, 4vw, 1.7rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer p { margin: 0 0 0.5rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="mark">Ido Ronen</div>
+        <nav class="links" aria-label="Profiles">
+          <a href="https://github.com/m2fzf926gs-alt">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero">
+        <p class="kicker">Grok for Builders · a working system</p>
+        <h1>I designed and run an 18-agent Grok Bot system that operates a real clinic and a real life.</h1>
+        <p class="lede">A coordinated operating system of specialist agents — designed, governed, and run in production every day. I’m now building AI-assisted software for therapists and clinicians.</p>
+        <p class="creds">Built on Grok Bot. The unusual part is not the count. It is the discipline.</p>
+        <ul class="proof" aria-label="At a glance">
+          <li><strong>18</strong><span>Grok Bot agents working as one system</span></li>
+          <li><strong>17&times;/day</strong><span>unified scan of mail, calendar, WhatsApp, iMessage, reminders (08:00–00:00)</span></li>
+          <li><strong>7</strong><span>MCP connectors in daily use</span></li>
+          <li><strong>Live</strong><span>dashboards, a routines source of truth, a doctor bot that audits the fleet</span></li>
+        </ul>
+      </section>
+      <aside class="now" aria-label="Now building">
+        <h2>Now building: AI-assisted software for therapists</h2>
+        <p>Informed by my clinical practice and by designing and governing this agent system in production.</p>
+      </aside>
+    </div>
+    <hr class="rule">
+
+    <div class="wrap narrow">
+      <section>
+        <h2>The discipline behind the system</h2>
+        <p>Most people use one assistant. This is a coordinated operating system: specialists for a clinic and a household, tight handoffs, and no folklore. If two bots would scan the same source, one of them is wrong.</p>
+        <p class="muted">The design discipline comes from my work as a behavior analyst and clinician (LICBT · ABA · OBM). The craft is the same one I use with people — stimulus, response, consequence, and restraint. Clear roles, tight feedback loops, and no wasted motion.</p>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section>
+        <h2>The fleet</h2>
+        <p class="muted narrow">Eighteen specialized Grok Bot agents, designed to work as one system. Private operational domains stay off this page.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Ben · Captain</h3>
+            <p>Fleet coordinator. Owns the live routines page — the source of truth. Fans out standing rules, handles travel, and runs an external heartbeat on the communications scan.</p>
+          </article>
+          <article class="card">
+            <h3>Communications</h3>
+            <p>Hourly unified scan, 08:00–00:00, of email, calendar, WhatsApp, iMessage, and reminders. Routes each item to the right specialist. Does not send anything outward without an explicit yes.</p>
+          </article>
+          <article class="card">
+            <h3>Work · Clinic</h3>
+            <p>Clinic operations: session hours, billing drafts, and room coordination. Drafts go to me for approval; only then does Communications send the exact approved text.</p>
+          </article>
+          <article class="card">
+            <h3>Finance</h3>
+            <p>A live finance dashboard, receipt and invoice flows, and regular sync with accounting and bank-feed tools (iCount, Financy). Reconciliation is checked against the source, not against memory.</p>
+          </article>
+          <article class="card">
+            <h3>Health &amp; running</h3>
+            <p>Syncs exported health and training data into a Garmin-style live page, with weekly reviews and practical recommendations. The page is a working instrument, not a screenshot.</p>
+          </article>
+          <article class="card">
+            <h3>Doctor Bot</h3>
+            <p>The auditor. Inspects transcripts and routines, runs weekly memory tests on other agents, and proposes fixes. It does not silently change another bot.</p>
+          </article>
+          <article class="card">
+            <h3>Reminders</h3>
+            <p>Dated nudges and a single intake for financial and bureaucratic deadlines — after I confirm they belong on the list. Week-before and day-before, then done.</p>
+          </article>
+          <article class="card">
+            <h3>Shopping</h3>
+            <p>Deliveries, coupons, and purchase research. Internal tracking runs on its own. No order, no payment, and no outbound message happens without my approval.</p>
+          </article>
+          <article class="card">
+            <h3>Coffee</h3>
+            <p>A living log of beans, roasters, and what should go in the next bag — because a system that only does “serious” work is a system nobody actually lives with.</p>
+          </article>
+          <article class="card">
+            <h3>Social</h3>
+            <p>Monitors selected public accounts — currently X — and offers content ideas. Reports what matters. Does not post or reply on my behalf.</p>
+          </article>
+          <article class="card">
+            <h3>Summary</h3>
+            <p>A morning brief, a daily recap, and a deeper weekly pass over what the fleet actually did — so I am not the integration layer.</p>
+          </article>
+          <article class="card">
+            <h3>Weather</h3>
+            <p>Daily forecast and air quality, with alerts that matter for training and being outdoors. Quiet when the day is ordinary.</p>
+          </article>
+          <article class="card">
+            <h3>Beitar Jerusalem</h3>
+            <p>Dedicated club coverage: news, fixtures, and match-day monitoring. A serious fan deserves a serious agent.</p>
+          </article>
+          <article class="card">
+            <h3>Ido’s Assistant</h3>
+            <p>Routes a request to the agent who owns it, and assists with meeting flows — including Zoom links generated by the fleet.</p>
+          </article>
+          <article class="card">
+            <h3>Usage Meter</h3>
+            <p>Watches weekly product usage and speaks up only when the plan is at risk of running hot. The rest of the time, it stays out of the way.</p>
+          </article>
+          <article class="card">
+            <h3>Video</h3>
+            <p>A dedicated agent for visual work, in the same discipline as the rest of the fleet: a clear job, and a handoff rather than a monologue.</p>
+          </article>
+          <article class="card">
+            <h3>Editor</h3>
+            <p>A dedicated agent for written work — the same rule as every other specialist: own the craft, then hand off, don’t narrate the whole system.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap narrow">
+      <section>
+        <h2>How the system actually runs</h2>
+        <p class="muted">This is the part I’m proudest of. The agents are not a collection of prompts. They are a set of contingencies.</p>
+        <ol class="principles">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>One source of truth</h3>
+              <p class="muted">A live fleet routines page lists every schedule, trigger, and route. Any bot that changes a routine reports immediately; the captain updates the page. There is no tribal knowledge.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>Short handoffs, no double scans</h3>
+              <p class="muted">A handoff is a fact plus an action, not a second summary. Two bots do not scan the same inbox, calendar, or message store. New routines are added to an existing scan whenever one already exists.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>Autonomy, with a hard gate</h3>
+              <p class="muted">Internal work — dashboards, memory, calendar, repairing a routine — runs without asking me. Mail or messaging to the outside world requires an explicit yes, once. After that, the approved text is sent as approved.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div>
+              <h3>An escalation ladder</h3>
+              <p class="muted">Connector or API, then a script, then a browser script, then computer use. Prove the result. Reuse what already works. When a tool fails, the agents try a fix first and report what was tried — they do not wait for a ticket.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <div>
+              <h3>An auditor in the loop</h3>
+              <p class="muted">Doctor Bot inspects transcripts and routines, runs weekly memory tests on other agents, and proposes corrections. A quoted, timestamped approval is enough to carry a fix out. Silent edits across the fleet are not allowed.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">06</span>
+            <div>
+              <h3>A heartbeat, not a siren</h3>
+              <p class="muted">The captain checks the communications scan on a fixed cadence and writes to me only when something has actually been broken for hours. When it recovers, one line. When everything is fine, silence.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>The stack the fleet actually uses</h2>
+        <p>This is not a slide about tools I might try. These are the connections the system runs on today:</p>
+        <div class="stack">
+          <span class="chip">Gmail</span>
+          <span class="chip">Google Calendar</span>
+          <span class="chip">Google Drive</span>
+          <span class="chip">X</span>
+          <span class="chip">Financy</span>
+          <span class="chip">Wix</span>
+          <span class="chip">ElevenLabs</span>
+          <span class="chip">iCount</span>
+          <span class="chip">Zoom Server-to-Server</span>
+          <span class="chip">Live Pages &amp; dashboards</span>
+          <span class="chip">Mac: Messages, Reminders, WhatsApp, printing</span>
+        </div>
+        <p class="muted" style="margin-top:1.15rem">Zoom is automated through a Server-to-Server OAuth app — meeting links are created and handed through the fleet, rather than through a broken connector. The Mac is a first-class path, not an afterthought: when a phone app is not awake, the laptop still is.</p>
+      </section>
+    </div>
+
+    <div class="wrap narrow">
+      <section>
+        <h2>What I’m building next</h2>
+        <p>Therapists and clinicians drown in administration, documentation, and coordination. I am developing AI-assisted software for them, turning what I learned designing and governing this agent system — together with my clinical practice — into a tool for clinicians.</p>
+        <p>I am also building a website for my clinic — in progress, not live yet.</p>
+      </section>
+
+      <section>
+        <h2>What I would do with Ultra</h2>
+        <ul class="list">
+          <li><strong>Grok Build</strong> to develop the AI-assisted software for therapists.</li>
+          <li><strong>Grok Bot</strong> stays the runtime of the 18-agent system — and I keep extending it.</li>
+          <li><strong>Early access</strong> used on a real workload: a multi-agent system that runs every day, so feedback comes from production, not demos.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What I will give back</h2>
+        <ul class="list">
+          <li><strong>Structured feedback</strong> to the Grok team on multi-agent coordination, routines, and handoffs.</li>
+          <li><strong>Share the patterns publicly</strong>, with no private data.</li>
+          <li><strong>Documented patterns</strong> — handoff rules, a routines source of truth, an auditor bot — published on <a href="https://github.com/m2fzf926gs-alt">GitHub</a> without any private data.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="wrap narrow">
+      <section class="close">
+        <p>I built this because I wanted software that behaves. Eighteen agents, one set of rules, and a clinician at the center who knows the difference between activity and a result.</p>
+        <p class="muted" style="font-family:Figtree,sans-serif;font-size:1.05rem;margin-top:1.25rem">I built the system without writing the software myself. That is the point: it shows how far Grok goes in a domain expert’s hands.</p>
+        <p class="muted" style="font-family:Figtree,sans-serif;font-size:1.05rem;margin-top:1.25rem">If Grok for Builders is looking for someone who stretches the product in production — not in a demo — this is the work.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>A public, sanitized snapshot of a private system. No clients, no personal data, no private dashboards.</p>
+      <p>Prepared for Grok for Builders, December 2026.</p>
+      <div class="foot-links">
+        <a href="https://github.com/m2fzf926gs-alt">github.com/m2fzf926gs-alt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
