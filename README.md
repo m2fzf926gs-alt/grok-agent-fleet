@@ -52,7 +52,7 @@ In production today: Gmail, Google Calendar, Google Drive, X, Financy, Wix, Elev
 
 Therapists and clinicians drown in administration, documentation, and coordination. I am developing AI-assisted software for them, turning what I learned designing and governing this agent system — together with my clinical practice — into a tool for clinicians.
 
-I am also building a website for my clinic — in progress, not live yet.
+I am also building a website for my clinic — in progress, not live yet. It will be the front door to the AI-assisted software, so clients and clinicians can reach the tool directly from the clinic site.
 
 ## What I would do with Ultra
 
